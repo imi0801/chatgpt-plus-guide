@@ -130,6 +130,14 @@ a.pill:hover { text-decoration: none; border-color: var(--line-strong); }
   .nav a { padding: 11px 12px; font-size: 15px; }
   .header-cta .button { padding: 8px 12px; font-size: 13px; }
 }
+@media (max-width: 480px) {
+  .header-inner { gap: 10px; }
+  .brand { min-width: 0; flex: 1 1 auto; gap: 8px; font-size: 15px; }
+  .brand > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .header-cta { gap: 6px; }
+  .header-cta .button { padding: 8px 10px; }
+  .header-cta .button svg { display: none; }
+}
 
 /* ---------- Buttons ---------- */
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 12px; font-weight: 650; font-size: 14px; line-height: 1.2; border: 1px solid var(--line-strong); color: var(--ink); background: var(--bg-elev); transition: transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s ease; white-space: nowrap; cursor: pointer; }

@@ -133,10 +133,11 @@ export const posts = {
         ["ChatGPT 续费失败后当月还能继续用 Plus 吗？", "取决于账号当前状态：若设置里仍显示 Plus 并提示更新付款方式，及时换卡即可衔接；若已变回 Free 说明本期已结束，是否有宽限期以账号提示为准。"],
         ["更新银行卡后系统会自动重新扣款吗？", "OpenAI 没有公开固定的自动补扣时间表。在原渠道更新有效卡片后，留意注册邮箱通知并回到账号设置核对计划状态与下次计费日期即可。"],
         ["上个月还能正常扣款，为什么这个月突然被拒？", "说明这一个月内卡片或银行条件发生了变化，常见原因是到期换了新卡未更新有效期、虚拟卡余额不足、发卡行新增境外周期扣款风控拦截。"],
-        ["续费失败退回免费版后聊天记录会丢吗？", "不会丢失。账号因未续费降回 Free 只会限制付费模型与高频配额，历史对话记录和项目文件都会保留在原账号里，重新开通后即可恢复。"],
+        ["续费失败退回免费版后聊天记录会丢吗？", "不会丢失。账号因未续费降回 Free 只会限制付费模型与高频配额，历史对话记录会保留在原账号里；具体项目与付费功能权限以账号降回 Free 后的官方页面显示为准。"],
         ["iPhone 上订阅的 ChatGPT 续费失败去哪里改？", "苹果内购订阅由 Apple 负责扣款，需在 iPhone 系统设置里点击顶部姓名，进入付款与配送或补足账户余额，在 ChatGPT 网页设置里改卡无效。"],
       ],
-      changelog: [["2026-09-19", "扩写为完整指南：新增首次付款与续费失败对比表、三个渠道的更新入口和续费失败后的账号状态说明。"]],
+      changelog: [["2026-09-19", "扩写为完整指南：新增首次付款与续费失败对比表、三个渠道的更新入口和续费失败后的账号状态说明。"], ["2026-12-23", "收敛降回 Free 后项目文件权限的保守表述。"]],
+      updated: "2026-12-23",
       product: "plus",
       howto: { name: "处理 ChatGPT 续费失败", steps: [["确认渠道", "看收据判断是网页、Apple 还是 Google Play 订阅"], ["查看账号状态", "确认仍显示 Plus 还是已回到 Free"], ["排查卡片", "检查是否换卡、过期、余额不足，必要时问发卡行"], ["更新付款方式", "在原渠道的订阅管理入口更换卡片"], ["核对结果", "回到设置确认订阅状态与下次计费日期"]] },
     }
@@ -148,7 +149,7 @@ export const posts = {
     "ChatGPT 付款报错对照表按结算页英文提示原文归为卡片被拒、银行身份验证、账单资料填写与请求频率限制四类，逐条列出 Your card was declined、邮编错误、验证失败与请求过多等十二条常见提示的实际含义及逐步排查方法。",
     [
       section("怎么按英文原文使用这份付款报错对照表", `${lead("通过这份 ChatGPT 付款报错对照表，可将结算页英文提示分为卡片被拒、银行验证、资料填写、频率限制四类。先保存完整原文再对照定位，避免盲目重试叠加风控。")}<p>结算页的报错通常只有一句话，不会给出完整原因。真正的拒绝代码往往只有发卡行或支付服务商能看到，所以报错原文的作用是缩小范围，而不是给出最终答案。如果连升级按钮本身都无法点击，请先看<a href="/chatgpt-upgrade-button-not-working/">ChatGPT 升级按钮灰色</a>。</p>${callout("note", `<p>下表的英文是常见结算页文案，实际措辞会随界面语言和页面版本变化，中文界面会显示对应的翻译。以意思对应为准，不必逐字一致。</p>`)}`),
-      section("常见英文付款报错原文速查表", `${table(["报错原文", "含义", "先做什么"], [["Your card was declined", "发卡行或支付系统拒绝了这笔交易，原因未说明", "核对卡片信息与额度，联系发卡行问拒绝原因"], ["Your card does not support this type of purchase", "卡片不支持这类交易，常见于境外线上、订阅或预付卡限制", "问发卡行是否支持境外周期扣款，虚拟卡看平台商户限制"], ["Your card has insufficient funds", "余额或可用额度不足", "补足余额并留出税费与验证授权的余量"], ["Payment not approved", "付款未获批准，可能是发卡行或平台风控", "见<a href=\"/chatgpt-payment-not-approved/\">付款未获批准的处理</a>"], ["Authentication required", "这笔交易需要银行身份验证（3D Secure）", "允许弹窗与跳转，完成短信或银行 App 确认"], ["We are unable to authenticate your payment method", "银行验证没有完成或没有通过", "确认验证方式可用，必要时问发卡行是否开通验证"], ["Your card's security code is incorrect", "卡背面安全码（CVC）不正确", "重新核对安全码，虚拟卡看平台显示的最新值"], ["Your card has expired", "卡片已过期", "换成新卡信息，续费场景要在订阅管理中更新"], ["Your postal code is incorrect", "邮编与发卡行登记信息不一致", "按登记地址填写邮编，见账单地址指南"], ["Your card number is incorrect", "卡号输入有误或无效", "重新输入，注意自动填充带出的旧卡号"], ["Too many requests", "短时间内请求过多，被暂时限制", "停止提交，隔一段时间后再操作"], ["An error occurred while processing your card", "处理过程中出错，原因不明确", "稍后重试一次，仍失败再按卡片被拒排查"]])}`),
+      section("常见英文付款报错原文速查表", `${table(["报错原文", "含义", "先做什么"], [["Your card was declined / Your card has been declined", "发卡行或支付系统拒绝了这笔交易，原因未说明", "核对卡片信息与额度，联系发卡行问拒绝原因"], ["Your card does not support this type of purchase", "卡片不支持这类交易，常见于境外线上、订阅或预付卡限制", "问发卡行是否支持境外周期扣款，虚拟卡看平台商户限制"], ["Your card has insufficient funds", "余额或可用额度不足", "补足余额并留出税费与验证授权的余量"], ["Payment not approved", "付款未获批准，可能是发卡行或平台风控", "见<a href=\"/chatgpt-payment-not-approved/\">付款未获批准的处理</a>"], ["Authentication required", "这笔交易需要银行身份验证（3D Secure）", "允许弹窗与跳转，完成短信或银行 App 确认"], ["We are unable to authenticate your payment method", "银行验证没有完成或没有通过", "确认验证方式可用，必要时问发卡行是否开通验证"], ["Your card's security code is incorrect", "卡背面安全码（CVC）不正确", "重新核对安全码，虚拟卡看平台显示的最新值"], ["Your card has expired", "卡片已过期", "换成新卡信息，续费场景要在订阅管理中更新"], ["Your postal code is incorrect", "邮编与发卡行登记信息不一致", '按登记地址填写邮编，见<a href="/chatgpt-plus-billing-address/">账单地址指南</a>'], ["Your card number is incorrect", "卡号输入有误或无效", "重新输入，注意自动填充带出的旧卡号"], ["Too many requests", "短时间内请求过多，被暂时限制", "停止提交，隔一段时间后再操作"], ["An error occurred while processing your card", "处理过程中出错，原因不明确", "稍后重试一次，仍失败再按卡片被拒排查"]])}`),
       section("卡片被拒类：Your card was declined 与余额不足", `<p><strong>Your card was declined</strong> 是最泛的一条，只说明这次没通过。先自查卡号、有效期、安全码和额度，再联系发卡行询问是否有拦截。发卡行说没有拦截记录时，拒绝可能发生在支付服务商或平台风控侧。完整排查顺序见<a href="/chatgpt-plus-card-declined-reasons/">银行卡被拒的 8 个原因</a>。</p><p><strong>Your card does not support this type of purchase</strong> 更具体：卡片本身不支持这类交易。国内卡常见于未开通境外线上交易或不支持周期扣款；预付虚拟卡常见于平台限制订阅类商户。这类问题改地址、换浏览器都没用，要么让银行开通权限，要么换一张条件满足的卡，虚拟卡相关见<a href="/chatgpt-plus-virtual-card-guide/">虚拟卡的实际限制</a>。</p><p><strong>Your card has insufficient funds</strong> 表示额度不足。注意结算金额可能包含税费，双币卡还要看外币额度，不能只看人民币总额度。</p>`),
       section("银行验证类：Authentication required 与验证失败", `<p><strong>Authentication required</strong> 本身不是错误，而是提示这笔交易需要你完成银行验证。正常流程是弹出银行验证页面，或银行 App 推送确认。如果没有出现验证页面，多半是浏览器拦截了弹窗或跳转，关闭广告拦截插件后在同一页面完成即可。</p><p><strong>We are unable to authenticate your payment method</strong> 表示验证没有完成或没有通过。常见原因包括验证短信超时、银行预留手机号已变更、卡片没有开通 3D Secure、验证期间刷新了页面。可以自己排除前两项和最后一项，卡片是否支持验证要问发卡行。不要在验证失败后立刻反复提交，每次提交都会产生新的验证请求。</p>`),
       section("资料填写类：Your postal code is incorrect、安全码与过期", `<p>这一类是最容易自己解决的：</p><ul><li><strong>security code is incorrect</strong>：核对卡背面三位安全码，部分卡组织的卡在正面为四位。虚拟卡的安全码可能会刷新，以平台当前显示为准。</li><li><strong>card has expired</strong>：换用新卡的有效期。续费场景下，订阅里存的还是旧卡信息，要在订阅管理入口更新，见<a href="/chatgpt-plus-renewal-failed/">续费失败的处理</a>。</li><li><strong>postal code is incorrect</strong>：邮编要与发卡行登记的账单地址一致，详细填法见<a href="/chatgpt-plus-billing-address/">账单地址怎么填</a>。</li><li><strong>card number is incorrect</strong>：多是输入错误或浏览器自动填充了旧卡号，清空后手动输入。</li></ul>`),
@@ -166,7 +167,9 @@ export const posts = {
         ["出现 Too many requests 要等多久才能再试？", "OpenAI 没有公开具体的限制解除时长。出现该提示说明短时间内提交过于频繁，此时应立刻停止点击和刷卡，间隔较长时间后再操作。"],
         ["中文结算页显示的报错怎么和英文表对应？", "中文界面展示的是同义翻译文案，如“卡片被拒绝”“邮编不正确”，按含义对号入座即可；向发卡行或官方客服反馈时也可切回英文截图保存。"],
       ],
-      changelog: [["2026-09-19", "扩写为完整指南：新增 12 条英文报错速查表，按卡片被拒、验证、信息填写、平台频率四类说明含义与处理。"]],
+      changelog: [["2026-09-19", "扩写为完整指南：新增 12 条英文报错速查表，按卡片被拒、验证、信息填写、平台频率四类说明含义与处理。"], ["2026-12-23", "为邮编报错行补充账单地址指南直链，补充 card has been declined 变体与未扣款替代提示。"]],
+      updated: "2026-12-23",
+      midCta: "先确认没有实际扣款；如果核对下来手里只有国内卡、无法通过海外卡结算，也可以不绑卡，改看支付宝 / 微信自助开通条件。",
       product: "plus",
     }
   ),

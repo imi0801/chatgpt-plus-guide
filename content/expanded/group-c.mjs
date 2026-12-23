@@ -1,5 +1,6 @@
 const checkedAt = "2026-09-19";
 const links = {
+  go: ["OpenAI：ChatGPT Go 说明", "https://help.openai.com/en/articles/11989085-what-is-chatgpt-go"],
   plus: ["OpenAI：Plus 说明", "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"],
   pro: ["OpenAI：Pro 档位与额度", "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro"],
   payment: ["OpenAI：银行卡被拒排查", "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"],
@@ -21,25 +22,27 @@ const post = (title, description, sections, sources, extra = {}) => ({ title, de
 const ext = (key, text) => `<a href="${links[key][1]}" rel="noopener" target="_blank">${text}</a>`;
 
 export const posts = {
-  "chatgpt-go-plan": post("ChatGPT Go 是什么？和 Plus 的区别、国内能不能买", "ChatGPT Go 是什么？它是官方推出的低于 Plus 的入门付费套餐，消息与工具配额高于免费版但低于 Plus，且仅在特定开放国家按当地货币提供。本页详细对比免费版、入门档与 Plus 的功能差别，并解释国内账号看不到该选项的原因。", [
+  "chatgpt-go-plan": post("ChatGPT Go 是什么？和 Plus 的区别、国内能不能买", "ChatGPT Go 是什么？它是官方推出的低于 Plus 的入门付费套餐，消息与工具配额高于免费版但低于 Plus，目前覆盖全部 ChatGPT 支持地区，币种看结算页。本页详细对比免费版、入门档与 Plus 的功能差别，并解释国内账号看不到该选项的原因。", [
     section("官方入门付费档：定位与支持范围", `${lead("ChatGPT Go 是什么？它是 OpenAI 推出的入门付费档，月费与配额均低于 Plus、高于免费版。因中国大陆未列入支持地区，国内账号通常看不到也无法直接购买。")}<p>Go 最初只在部分国家推出，之后逐步扩展到更多地区。具体哪些地区可用、每个地区定价多少，OpenAI 会随时调整，以${ext("pricing", "官方定价页")}和账号内“升级计划”页面的实际显示为准。不同地区的 Go 可能以当地货币计价，与美元价格不一定能直接换算。</p><p>可以把 Go 理解成“免费版的加强版”：常用功能的上限提高了，但离 Plus 仍有距离；包含 Pro 在内的全档位对比另见<a href="https://dsom-w.github.io/chatgpt-plus-pro-recharge/go-plus-pro/" target="_blank" rel="noopener">ChatGPT Go Plus Pro 区别</a>。对大多数重度用户来说，它并不能替代 <a href="/chatgpt-plus/">Plus</a>。</p>`),
-    section("ChatGPT Go 和 Plus 区别及免费版对比表", `${table(["对比项", "Free 免费版", "Go", "Plus"], [["价格", "免费", "低于 Plus 的入门档，以定价页为准", "每月 20 美元，以结算页为准"], ["可用地区", "官方支持地区", "仅官方开放 Go 的地区", "官方支持地区"], ["消息额度", "最低", "高于免费版", "高于 Go"], ["图片生成、文件上传等", "有限", "比免费版宽松", "更宽松"], ["高级模型与新功能", "有限或无", "部分开放，以页面为准", "更完整，新功能通常较早开放"], ["适合谁", "偶尔使用", "每天轻度使用、预算敏感", "工作学习中高频使用"]])}<p>表里没有写具体倍数，是因为各档额度会随模型和负载调整，官方也以帮助文档和页面提示为准。判断时看两个问题：你是否经常在免费版里碰到“已达上限”，以及你是否需要 Plus 独有或优先开放的能力。额度的一般规则见<a href="/chatgpt-plus-usage-limits/">ChatGPT 额度怎么算</a>。</p>${callout("note", `<p>Go 的功能清单变化较快，某项能力是否包含在 Go 里，以升级页面上的套餐对比说明为准，不要依据第三方截图或旧文章判断。</p>`)}`),
-    section("为什么国内看不到 Go 选项", `<p>升级页面展示哪些套餐，是按账号和访问所在地区决定的；若升级入口直接变灰可对照<a href="/chatgpt-upgrade-button-not-working/">ChatGPT 升级按钮灰色</a>。国内看不到 Go 选项，最常见的原因有三个：</p><ol><li><strong>地区不在 Go 开放范围内</strong>：即使某地区支持 ChatGPT，也不一定开放 Go。中国大陆未列入 ${ext("regions", "ChatGPT 官方支持地区")}，自然不会出现 Go。</li><li><strong>登录方式或渠道不同</strong>：网页端和 App 内展示的套餐可能不同；App 内购买受商店地区影响，Apple 或 Google 账号所在地区决定能看到什么。</li><li><strong>已经是付费用户</strong>：已订阅 Plus 或 Pro 的账号，升级页面的展示会不同，是否能降级到 Go 以页面提示为准。</li></ol><p>购买第三方服务不会改变官方地区限制。用网络工具切换到开放 Go 的地区，也不能保证付款卡、账单地址与账号地区匹配，反而可能引发付款被拒或安全验证，相关风险见<a href="/chatgpt-not-available-in-your-country/">“所在国家不支持”提示怎么办</a>。</p>`),
+    section("ChatGPT Go 和 Plus 区别及免费版对比表", `${table(["对比项", "Free 免费版", "Go", "Plus"], [["价格", "免费", "低于 Plus 的入门档，以定价页为准", "每月 20 美元，以结算页为准"], ["可用地区", "官方支持地区", "官方支持地区", "官方支持地区"], ["消息额度", "最低", "高于免费版", "高于 Go"], ["图片生成、文件上传等", "有限", "比免费版宽松", "更宽松"], ["高级模型与新功能", "有限或无", "部分开放，以页面为准", "更完整，新功能通常较早开放"], ["适合谁", "偶尔使用", "每天轻度使用、预算敏感", "工作学习中高频使用"]])}<p>表里没有写具体倍数，是因为各档额度会随模型和负载调整，官方也以帮助文档和页面提示为准。判断时看两个问题：你是否经常在免费版里碰到“已达上限”，以及你是否需要 Plus 独有或优先开放的能力。额度的一般规则见<a href="/chatgpt-plus-usage-limits/">ChatGPT 额度怎么算</a>。</p>${callout("note", `<p>Go 的功能清单变化较快，某项能力是否包含在 Go 里，以升级页面上的套餐对比说明为准，不要依据第三方截图或旧文章判断。</p>`)}`),
+    section("为什么国内看不到 Go 选项", `<p>升级页面展示哪些套餐，是按账号和访问所在地区决定的；若升级入口直接变灰可对照<a href="/chatgpt-upgrade-button-not-working/">ChatGPT 升级按钮灰色</a>。国内看不到 Go 选项，最常见的原因有三个：</p><ol><li><strong>地区不在 Go 开放范围内</strong>：Go 已覆盖 ChatGPT 支持地区。中国大陆未列入 ${ext("regions", "ChatGPT 官方支持地区")}，自然不会出现 Go。</li><li><strong>登录方式或渠道不同</strong>：网页端和 App 内展示的套餐可能不同；App 内购买受商店地区影响，Apple 或 Google 账号所在地区决定能看到什么。</li><li><strong>已经是付费用户</strong>：已订阅 Plus 或 Pro 的账号，升级页面的展示会不同，是否能降级到 Go 以页面提示为准。</li></ol><p>购买第三方服务不会改变官方地区限制。用网络工具切换到开放 Go 的地区，也不能保证付款卡、账单地址与账号地区匹配，反而可能引发付款被拒或安全验证，相关风险见<a href="/chatgpt-not-available-in-your-country/">“所在国家不支持”提示怎么办</a>。</p>`),
     section("国内能买 ChatGPT Go 吗与付款门槛", `<p>就算页面上出现了 Go，国内用户还要过付款这一关。Go 在不同地区往往以当地货币计价，并可能要求当地的付款方式或发卡地区。国内常见的双币信用卡是否能完成支付，以结算页的实际结果为准，被拒时按<a href="/chatgpt-payment-declined/">支付被拒排查</a>处理，不要反复重试。</p><p>还有一点容易被忽略：地区定价的套餐通常和账号地区绑定。账号地区、付款卡地区和日常登录地区不一致时，后续续费、取消和退款都可能变得麻烦。</p>${callout("warn", `<p>市面上如果有“代开 Go”，先问清是在你自己的账号上开通，还是交付一个其他地区的成品账号，以及到期后如何续费。成品账号的归属和聊天记录都不在你手里，参考<a href="/chatgpt-plus-own-account-vs-shared/">自有账号与共享账号的区别</a>。</p>`)}`),
     section("哪些轻度场景适合订 Go、哪些不适合", `<p>如果你所在的地区能正常购买 Go，它适合这样的人：</p><ul><li>每天都用，但主要是问答、改写、翻译等轻度任务。</li><li>免费版额度经常不够，但又用不满 Plus。</li><li>预算有限，对最新模型和新功能的优先体验没有强需求。</li></ul><p>不太适合的情况：</p><ul><li>需要长时间写代码、分析大文件、做深度研究，Go 的额度很快会用完。</li><li>工作依赖某项只在 Plus 或更高档开放的能力。</li><li>购买本身需要额外折腾（换地区、找当地卡），省下的差价可能还不够覆盖成本和风险。</li></ul>`),
-    section("国内用户什么情况下应该直接选 Plus", `<p>对国内用户来说，Go 通常不是一个现实选项，比较时更应该看免费版和 Plus 的差距，详见 <a href="/chatgpt-plus-vs-free/">Plus 和免费版的区别</a>。以下几类用户可以直接考虑 Plus：</p><ul><li>工作或学习中每天高频使用，经常触发免费版上限。</li><li>需要经常使用图片生成、文件分析、更强的推理模型等功能。</li><li>希望付款、续费、取消都在一个支持地区较多、说明较完整的档位上完成。</li></ul><p>Plus 官方价格是每月 20 美元，换算成人民币的方法见 <a href="/chatgpt-plus-price-cny/">Plus 人民币多少钱</a>。如果 Plus 的额度也不够，再考虑 <a href="/plus-vs-pro/">Pro</a>。没有海外卡的话，可以比较<a href="/chatgpt-plus-recharge-2026-alipay-wechat/">支付宝、微信购买的条件</a>，重点看交付方式和售后约定。</p>`),
-    next([["chatgpt-plus-vs-free", "Plus 和免费版有什么区别"], ["chatgpt-plus", "ChatGPT Plus 怎么开通"], ["chatgpt-not-available-in-your-country", "提示所在国家不支持怎么办"], ["chatgpt-plus-usage-limits", "额度怎么算"]]),
-  ], source("pricing", "regions", "plus"), {
-    summary: ["Go 是低于 Plus 的入门档，额度介于免费版和 Plus 之间", "可用地区与价格以官方定价页和账号内提示为准", "国内账号通常看不到 Go，重度用户直接选 Plus"],
+    section("在支持地区，什么情况下选 Plus", `<p>Plus 也受地区限制，换套餐不能解决服务不可用的问题。符合条件时，可以先看免费版和 Plus 的差距，详见 <a href="/chatgpt-plus-vs-free/">Plus 和免费版的区别</a>。以下几类用户可以直接考虑 Plus：</p><ul><li>工作或学习中每天高频使用，经常触发免费版上限。</li><li>需要经常使用图片生成、文件分析、更强的推理模型等功能。</li><li>工作需要的具体工具在套餐对比页列为 Plus 可用、Go 不可用。</li></ul><p>Plus 官方价格是每月 20 美元，换算成人民币的方法见 <a href="/chatgpt-plus-price-cny/">Plus 人民币多少钱</a>。如果 Plus 的额度也不够，再考虑 <a href="/plus-vs-pro/">Pro</a>。没有海外卡的话，可以比较<a href="/chatgpt-plus-recharge-2026-alipay-wechat/">支付宝、微信购买的条件</a>，重点看交付方式和售后约定。</p>`),
+    next([["chatgpt-go-to-plus", "已经订了 Go，怎么升级 Plus？"], ["chatgpt-plus-vs-free", "Plus 和免费版有什么区别"], ["chatgpt-plus", "ChatGPT Plus 怎么开通"], ["chatgpt-not-available-in-your-country", "提示所在国家不支持怎么办"], ["chatgpt-plus-usage-limits", "额度怎么算"]]),
+  ], source("go", "pricing", "regions", "plus"), {
+    summary: ["Go 是低于 Plus 的入门档，额度介于免费版和 Plus 之间", "可用地区与价格以官方定价页和账号内提示为准", "改选 Plus 不能解除服务地区限制"],
     faq: [
       ["ChatGPT Go 多少钱一个月？", "Go 是价格低于 Plus 的官方入门付费档，不同开放国家往往按当地货币单独定价，具体金额一律以官方定价页和账号内升级页面实时显示为准。"],
       ["国内能买 ChatGPT Go 吗？", "截至核验日不能直接购买。中国大陆未列入官方支持地区，也不在 Go 的开放范围内，国内账号通常看不到该入口，第三方代充也无法改变地区限制。"],
       ["ChatGPT Go 和 Plus 的额度差多少？", "Go 的配额高于免费版但明显低于 Plus，且部分高级推理模型与深度工具仍需 Plus 才能解锁，配额刷新机制见<a href=\"/chatgpt-plus-usage-limits/\">额度怎么算</a>。"],
-      ["已经订阅了 Plus 还能降级换成 Go 吗？", "能否降级取决于你的账号所在地区是否开放了 Go，以升级页面和账单管理页提示为准；通常需先取消当前订阅，等账期结束后再重选，避免双份扣费。"],
+      ["已经订阅了 Plus 还能降级换成 Go 吗？", "能否降级取决于你的账号所在地区是否开放了 Go，以升级页面和账单管理页提示为准；先看原平台是否支持直接变更套餐。只有打算换计费平台，才应先取消并等原订阅到期。"],
       ["为什么别人的账号能看到 Go，我的看不到？", "升级页展示的套餐与账号地区、访问网络地区及手机应用商店地区绑定；对方处于开放了 Go 的地区或商店环境就会看到，你的账号不一定显示。"],
       ["订阅 ChatGPT Go 能用最新的推理模型吗？", "具体可用模型以升级页套餐对比表为准；官方新发布的旗舰推理模型与高算力功能通常会优先向 Plus 及 Pro 档位开放，依赖核心能力建议直接选 Plus。"],
     ],
-    changelog: [["2026-09-19", "新增文章：说明 Go 的定位、与 Free 和 Plus 的对比、国内看不到 Go 的原因与选择建议。"]],
+    updated: "2026-12-24",
+    checkedAt: "2026-12-24",
+    changelog: [["2026-12-24", "更新 Go 支持范围与升降档说明。"], ["2026-09-19", "新增文章：说明 Go 的定位、与 Free 和 Plus 的对比、国内看不到 Go 的原因与选择建议。"]],
     product: "plus",
   }),
 

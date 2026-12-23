@@ -1,6 +1,7 @@
 // Reviewed against the linked sources on this date, not a build timestamp.
 const checkedAt = "2026-09-15";
 const links = {
+  apiCredits: ["OpenAI：符合条件的订阅可领取 API 额度", "https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions"],
   plus: ["OpenAI：Plus 说明", "https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus"],
   pro: ["OpenAI：Pro 档位与额度", "https://help.openai.com/en/articles/9793128-what-is-chatgpt-pro"],
   payment: ["OpenAI：银行卡被拒排查", "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined"],
@@ -321,9 +322,9 @@ export const revisedPosts = {
     section("日常使用怎么让 Plus 额度更耐用", `<ol><li>把长任务拆成明确的小步，减少反复重试。一次说清楚需求，比来回追问省额度。</li><li>简单任务用较轻的模型，把高算力模型留给真正复杂的部分。</li><li>把背景资料一次性贴全，避免因为信息不足反复重来。</li><li>批量处理的文件先本地整理，减少无效上传和重复分析。</li></ol><p>这几条不是技巧，是用量结构问题。多数“额度不够”其实是重试太多造成的；不同人群的使用评估见<a href="/chatgpt-plus-workflow/">ChatGPT Plus 值得买吗</a>。</p>`),
     section("频繁撞上限什么时候该考虑升级 Pro", `<p>如果每周有 3 次以上因为额度被迫中断，而且中断确实影响产出，再考虑升级 Pro（现分 Pro 100、Pro 200、Pro 500 三档）。个别功能可能有独立限制，完整判断标准见<a href="/plus-vs-pro/">Plus 和 Pro 的区别</a>。</p><p>反过来，如果只是偶尔撞一次，调整使用方式比每月多花至少 80 美元划算得多。</p>`),
     section("区分真超限、高峰期变慢与回答不满意", `<p>先区分三种感受：一是明确看到上限提示，这是真的额度问题；二是响应变慢或排队，这通常是容量波动，不是你的额度用完了；三是回答质量不满意，这和额度无关。</p><p>只有第一种才值得考虑升级。把一周内出现上限提示的次数记下来，比凭印象判断准确得多。</p>`),
-    section("订阅额度和 API 调用额度是两套计费", `<p>ChatGPT 订阅的额度只管网页和 App 里的对话与工具使用，与 API 平台的调用额度完全分开计费。买了 Plus 或 Pro 不会获得 API 额度，API 用量也不会占用订阅额度。</p><p>如果你的需求是程序化批量调用，订阅档位再高也不解决问题，应该去 API 平台单独评估成本。</p>`),
-    next([["plus-vs-pro", "Plus 和 Pro 怎么选"], ["chatgpt-pro", "Pro 三档的区别"], ["chatgpt-plus-vs-free", "免费版和 Plus 的差距"]]),
-  ], source("plus", "pro"), {
+    section("用量百分比、Token 和 API 账单怎么看", "<p>Plus 的共享用量要同时看 5 小时窗口和周额度。一个窗口重置不会补满另一个。Pro 的共享周额度没有这项 5 小时限制。两者都不能用剩余百分比反推出固定 Token 数。</p><p>Plus 不含 API 额度。符合资格的付费 Pro 用户可另行领取 API 抵用额度，用于关联的 API 组织，不会增加 ChatGPT 或以该账号登录的 Codex 用量。程序调用请在 API 平台核对实际费用。</p>"),
+    next([["chatgpt-plus-pro-tokens", "Plus 和 Pro 到底有多少 Token？"], ["plus-vs-pro", "Plus 和 Pro 怎么选"], ["chatgpt-pro", "Pro 三档的区别"], ["chatgpt-plus-vs-free", "免费版和 Plus 的差距"]]),
+  ], source("plus", "pro", "apiCredits"), {
     faq: [
       ["ChatGPT Plus 每天最多能问多少条？", "官方没有公布长期固定的每日条数。上限按你所选的模型和具体功能分别计算，且会随系统负载和版本调整，剩余次数以对话框弹出的实际提示为准。"],
       ["Plus 额度是每天零点自动刷新吗？", "不是统一按零点刷新。不同功能采用不同计时机制：常见对话与工具多按滚动的数小时窗口逐步恢复，深度研究或编程代理等重任务还可能叠加每周上限。"],
@@ -331,7 +332,9 @@ export const revisedPosts = {
       ["ChatGPT Pro 的额度比 Plus 高多少？", "官方 Pro 现分 Pro 100、Pro 200、Pro 500 三档，工作会话与编程的内含用量随档位逐级递增，适合每周频繁撞到 Plus 上限的重度用户。"],
       ["为什么网上写的每 3 小时条数和我的不一样？", "OpenAI 会根据算力容量和模型迭代随时调整各档配额，旧文章里的具体条数很快就会过期；规划工作量时应以官方最新说明和账号内提示为准。"],
     ],
-    changelog: [["2026-09-15", "新增文章，说明额度的构成因素、刷新方式与减少浪费的做法。"]],
+    updated: "2026-12-24",
+    checkedAt: "2026-12-24",
+    changelog: [["2026-12-24", "区分共享用量窗口、Token 和符合条件的 Pro API 抵用额度。"], ["2026-09-15", "新增文章，说明额度的构成因素、刷新方式与减少浪费的做法。"]],
   }),
 };
 

@@ -124,7 +124,7 @@ export const posts = {
       section("网页、iPhone 与安卓更新付款方式的入口", `<p><strong>网页订阅</strong>：登录 ChatGPT 网页端，点击头像进入设置，找到账户或订阅相关页面的管理（Manage）入口，会跳转到账单管理页，在那里更新付款方式或账单地址。菜单名称可能随版本调整，以账号内页面为准。</p><p><strong>Apple 订阅（iPhone 续费失败）</strong>：在 iPhone 或 iPad 打开“设置”，点击自己的姓名，进入付款相关设置更新付款方式或补足账户余额。</p><p><strong>Google Play 订阅</strong>：在 Google Play 的“付款和订阅”中更新付款方式，也可以在订阅列表里针对 ChatGPT 修改。</p><p>更新之后，系统是否会自动重新扣款、什么时候重新扣，以账号提示和邮件通知为准。更新完成后回到设置里核对订阅状态和下次计费日期，确认问题已解决。</p>`),
       section("续费失败宽限期与账号状态判断", `<p>续费失败宽限期没有一个能套用所有情况的固定时长，常见状态有两种：</p><ul><li>账号仍显示 Plus，并出现更新付款方式的提示。这时及时更新付款方式即可，不需要重新订阅。</li><li>账号已经回到 Free。说明这一期订阅已经结束，更新付款方式后需要重新订阅。</li></ul><p>是否存在宽限期、宽限期多长、系统会不会自动重试扣款，OpenAI 没有公开固定规则，应以账号内提示和通知邮件为准，不要按网上说的“几天内都能用”来安排。降回 Free 不会删除聊天记录，重新订阅后功能按 Plus 恢复。</p>${callout("warn", `<p>在原订阅仍显示有效时重新订阅，可能出现两笔订阅。先看清设置里的状态，再决定是更新付款方式还是重新订阅。已经重复扣费的，参考<a href="/chatgpt-refund/">退款说明</a>向收款方申请。</p>`)}`),
       section("更换卡片仍失败或无可用海外卡时怎么办", `<p>银行确认没有拦截、卡片也有效，续费仍然失败时，把失败时间、收到的通知邮件和已经做过的检查整理好，通过原购买渠道的正式支持入口提交。截图前遮住完整卡号和地址。</p><p>如果续费失败的原因是手里已经没有可用的海外卡，可以先<a href="/without-credit-card/">比较几种购买路径的条件</a>再决定下一期怎么续。不打算继续的，确认已<a href="/chatgpt-auto-renew-off/">关闭自动续费</a>即可。</p>`),
-      next([["chatgpt-plus-card-declined-reasons", "银行卡被拒的 8 个原因"], ["chatgpt-plus-cancel-manage", "按渠道管理和取消订阅"], ["chatgpt-plus-common-errors", "付款报错对照表"], ["chatgpt-plus-billing-address", "账单地址怎么填"]]),
+      next([["chatgpt-subscription-unavailable", "提示“您无法购买所选的订阅内容”"], ["chatgpt-plus-card-declined-reasons", "银行卡被拒的 8 个原因"], ["chatgpt-plus-cancel-manage", "按渠道管理和取消订阅"], ["chatgpt-plus-common-errors", "付款报错对照表"], ["chatgpt-plus-billing-address", "账单地址怎么填"]]),
     ],
     source("payment", "billing", "cancel"),
     {
@@ -137,7 +137,7 @@ export const posts = {
         ["iPhone 上订阅的 ChatGPT 续费失败去哪里改？", "苹果内购订阅由 Apple 负责扣款，需在 iPhone 系统设置里点击顶部姓名，进入付款与配送或补足账户余额，在 ChatGPT 网页设置里改卡无效。"],
       ],
       changelog: [["2026-09-19", "扩写为完整指南：新增首次付款与续费失败对比表、三个渠道的更新入口和续费失败后的账号状态说明。"], ["2026-12-23", "收敛降回 Free 后项目文件权限的保守表述。"]],
-      updated: "2026-12-23",
+      updated: "2026-12-24",
       product: "plus",
       howto: { name: "处理 ChatGPT 续费失败", steps: [["确认渠道", "看收据判断是网页、Apple 还是 Google Play 订阅"], ["查看账号状态", "确认仍显示 Plus 还是已回到 Free"], ["排查卡片", "检查是否换卡、过期、余额不足，必要时问发卡行"], ["更新付款方式", "在原渠道的订阅管理入口更换卡片"], ["核对结果", "回到设置确认订阅状态与下次计费日期"]] },
     }

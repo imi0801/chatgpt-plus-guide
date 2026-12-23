@@ -1,11 +1,11 @@
 # ChatGPT 订阅百科：ChatGPT Plus / Pro 开通、付款排查、价格与取消退款指南
 
-面向中国大陆用户的 ChatGPT Plus / Pro 订阅中文参考站，现收录 **34 篇独立问题指南** 与 **6 个主题专题**。每篇文章围绕一个具体搜索问题展开：先给直接结论，再按场景给排查步骤，并标注 OpenAI 官方帮助中心核验来源。
+面向中国大陆用户的 ChatGPT Plus / Pro 订阅中文参考站，现收录 **38 篇独立问题指南** 与 **6 个主题专题**。每篇文章围绕一个具体搜索问题展开：先给直接结论，再按场景给排查步骤，并标注 OpenAI 官方帮助中心核验来源。
 
 - **在线阅读（完整排版与站内检索）**：<https://imi0801.github.io/chatgpt-plus-guide/>
 - **按专题浏览**：[开通教程](https://imi0801.github.io/chatgpt-plus-guide/topics/kaitong/) · [支付问题](https://imi0801.github.io/chatgpt-plus-guide/topics/zhifu/) · [套餐选择](https://imi0801.github.io/chatgpt-plus-guide/topics/taocan/) · [账号安全](https://imi0801.github.io/chatgpt-plus-guide/topics/zhanghao/) · [ChatGPT 订阅](https://imi0801.github.io/chatgpt-plus-guide/topics/dingyue/) · [使用建议](https://imi0801.github.io/chatgpt-plus-guide/topics/jianyi/)
 
-> **说明**：本仓库 README 为文章总目录，网站首页及全部 44 个页面由 `content/` 与 `scripts/build.mjs` 自动构建到 `docs/`。本站与 OpenAI 无隶属关系，站内部分购买入口为第三方服务 [OKAI66](https://okai66.com/?utm_source=imi0801-plus-guide&utm_medium=readme&utm_campaign=readme&utm_content=r03_intro_reference) 的商业导流，详情见文末说明。
+> **说明**：本仓库 README 为文章总目录，网站首页及全部 48 个页面由 `content/` 与 `scripts/build.mjs` 自动构建到 `docs/`。本站与 OpenAI 无隶属关系，站内部分购买入口为第三方服务 [OKAI66](https://okai66.com/?utm_source=imi0801-plus-guide&utm_medium=readme&utm_campaign=readme&utm_content=r03_intro_reference) 的商业导流，详情见文末说明。
 
 ---
 
@@ -28,9 +28,9 @@
 
 ---
 
-## 全部 34 篇文章分类导航
+## 全部 38 篇文章分类导航
 
-以下完整保留全站全部 34 篇独立文章入口，按真实阅读路径分组。
+以下完整保留全站全部 38 篇独立文章入口，按真实阅读路径分组。
 
 ### 一、开通与国内支付方式（[专题页](https://imi0801.github.io/chatgpt-plus-guide/topics/kaitong/) · [订阅专题](https://imi0801.github.io/chatgpt-plus-guide/topics/dingyue/)）
 
@@ -42,6 +42,8 @@
 - [ChatGPT Plus 付款前检查清单：这 12 项先看一遍](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-payment-checklist/)
 - [ChatGPT Plus 开通后怎么确认成功？别只看扣款](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-after-open-check/)
 - [ChatGPT Plus 手机 App 订阅和网页订阅的区别](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-mobile-app-vs-web/)
+- [ChatGPT Go 怎么升级 Plus？原渠道、费用和生效时间](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-go-to-plus/)
+- [ChatGPT Plus 能免费试用一个月吗？首月优惠怎么核实](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-free-trial/)
 
 ### 二、付款失败与英文报错排查（[专题页](https://imi0801.github.io/chatgpt-plus-guide/topics/zhifu/)）
 
@@ -52,6 +54,7 @@
 - [ChatGPT 升级按钮灰色、点了没反应怎么办？8 种原因](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-upgrade-button-not-working/)
 - [ChatGPT not available 地区不可用怎么办？](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-not-available-in-your-country/)
 - [ChatGPT 续费失败提示「你的银行卡被拒绝了」怎么办](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-renewal-failed/)
+- [续费 Plus 提示「您无法购买所选的订阅内容」怎么办？](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-subscription-unavailable/)
 
 ### 三、价格、额度与套餐选择（[专题页](https://imi0801.github.io/chatgpt-plus-guide/topics/taocan/) · [使用建议](https://imi0801.github.io/chatgpt-plus-guide/topics/jianyi/)）
 
@@ -65,6 +68,7 @@
 - [ChatGPT Plus 有学生优惠吗？学生党值不值得开](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-for-students/)
 - [上班族开 ChatGPT Plus，怎么用才能回本](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-for-office/)
 - [ChatGPT Plus / Pro 订阅常见问题：30 个高频追问](https://imi0801.github.io/chatgpt-plus-guide/faq/)
+- [ChatGPT Plus 和 Pro 有多少 Token？上下文与用量的区别](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-pro-tokens/)
 
 ### 四、账号安全、取消、退款与发票（[专题页](https://imi0801.github.io/chatgpt-plus-guide/topics/zhanghao/)）
 

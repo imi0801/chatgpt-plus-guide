@@ -27,7 +27,7 @@ export const posts = {
     section("先用免费版跑一周试出真实需求", `<ol><li>用免费版处理一周真实任务，不刻意测试，只记录卡住的地方。</li><li>区分三种体验：看到上限提示、响应变慢、回答不满意。只有第一种是额度问题。</li><li>回答不满意时先改进提问方式，把背景、目标和格式一次说清楚。</li><li>记录下来的限制集中在哪个场景，就按上面的对比表判断 Plus 能否解决。</li></ol><p>很多“免费版不够用”其实是重试太多造成的。一次把需求讲清楚，免费版能撑的时间会比想象中长。</p>`),
     section("按月开通 Plus：发现用不满随时关续费", `<p>Plus 按月计费，不需要长期绑定。用不满就在当前账期结束前查看<a href="/chatgpt-auto-renew-off/">ChatGPT 自动续费怎么关</a>，已付账期通常可以用完，之后自动回到免费版，聊天记录不会因此消失。按原购买渠道操作的方法见<a href="/chatgpt-plus-cancel-manage/">如何取消订阅</a>。</p><p>如果你介于两者之间，也可以只在忙的月份开通：考试周、论文季、项目冲刺期订一个月，闲下来就关掉续费。这比全年挂着更省。</p><p>另外，官方还有低于 Plus 的入门档（Go），是否在你的地区提供、价格多少，以<a href="https://openai.com/chatgpt/pricing/" target="_blank" rel="noopener">官方定价页</a>为准。可以先看<a href="/chatgpt-go-plan/">Go 计划说明</a>再比较。</p>`),
     section("决定升级 Plus 后的开通与到账核对", `<p>订阅前先确认账号、地区和付款方式，付款后回账号里核对计划状态，不要只看扣款短信。完整流程见<a href="/chatgpt-plus/">Plus 开通指南</a>。如果手上没有能用于境外订阅的银行卡，可以先比较<a href="/without-credit-card/">没有海外信用卡时的几种路径</a>，再决定走哪一条。</p>`),
-    next([["chatgpt-plus-workflow", "Plus 值得买吗：按 5 类用户给结论"], ["chatgpt-plus-usage-limits", "Plus 的额度怎么算"], ["plus-vs-pro", "Plus 和 Pro 的区别"]]),
+    next([["chatgpt-plus-free-trial", "免费版和首月试用的区别"], ["chatgpt-plus-workflow", "Plus 值得买吗：按 5 类用户给结论"], ["chatgpt-plus-usage-limits", "Plus 的额度怎么算"], ["plus-vs-pro", "Plus 和 Pro 的区别"]]),
   ], source("plus", "pricing"), {
     summary: ["偶尔问答、翻译、短文润色，免费版够用", "每天连续使用、常传文件或生成图片，才值得开 Plus", "先用免费版记录一到两周上限提示，再决定"],
     faq: [
@@ -37,7 +37,7 @@ export const posts = {
       ["开了 Plus 到期退回免费版，历史记录会丢吗？", "不会丢失。关闭自动续费后当期仍可用完，到期回到免费版后历史对话记录会保留在原账号里，依赖付费额度的模型与项目权限会受限。"],
       ["在校大学生值得开通 ChatGPT Plus 吗？", "看学业阶段：论文季、备考冲刺期每天连续梳理文献值得按月开通，平时偶尔查概念用免费版即可，评估细节见<a href=\"/chatgpt-plus-for-students/\">学生党值不值得开</a>。"],
     ],
-    updated: "2026-12-23",
+    updated: "2026-12-24",
     changelog: [["2026-12-23", "更新降回免费版后聊天记录及项目权限的说明。"], ["2026-09-19", "扩写为完整指南：新增五类场景对比表、升级信号、试用方法与按月开通建议。"]],
     product: "plus",
   }),

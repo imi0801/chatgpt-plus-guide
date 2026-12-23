@@ -13,7 +13,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
         self.links=[]; self.assets=[]; self.canon=[]; self.ids=set(); self.h1=0
-        self.robots=''; self.title=''; self.description=''; self.ctas=[]; self.schemas=[]; self.refresh=''
+        self.robots=''; self.title=''; self.description=''; self.ctas=[]; self.merchants=[]; self.schemas=[]; self.refresh=''
         self.capture=None; self.buffer=''
         self.feed(text)
     def handle_starttag(self,tag,attrs):
@@ -31,6 +31,7 @@ class Page(HTMLParser):
         if tag=='link' and a.get('rel')=='stylesheet': self.assets.append(a['href'])
         if tag=='script' and a.get('src'): self.assets.append(a['src'])
         if tag=='a' and a.get('href'): self.links.append(a['href'])
+        if tag=='a' and urlsplit(a.get('href','')).hostname=='okai66.com': self.merchants.append(a)
         if tag=='a' and 'data-cta' in a: self.ctas.append(a)
     def handle_data(self,data):
         if self.capture: self.buffer+=data
@@ -59,6 +60,24 @@ for file in ROOT.rglob('*.html'):
         continue
     if p.canon: assert p.canon[0]==url, (url,p.canon)
     if relative=='404.html': assert 'noindex' in p.robots
+    entries=set()
+    for a in p.merchants:
+        u=urlsplit(a['href'])
+        pairs=parse_qsl(u.query,keep_blank_values=True)
+        q=dict(pairs)
+        assert u.scheme=='https' and u.netloc=='okai66.com' and not u.fragment, relative
+        assert len(pairs)==4 and set(q)=={'utm_source','utm_medium','utm_campaign','utm_content'}, relative
+        assert q['utm_source']=='imi0801-plus-guide' and q['utm_medium']=='pages', relative
+        assert a['data-to']==u.path and a['data-campaign']==q['utm_campaign'], relative
+        assert a['data-position'] and a['data-intent'], relative
+        assert a['data-entry']==q['utm_content'] and a['data-entry'] not in entries, relative
+        entries.add(a['data-entry'])
+    if relative=='chatgpt-plus-billing-address/index.html':
+        assert [(a['data-cta'],a['data-to'],a['data-intent']) for a in p.ctas]==[
+            ('article_top_recharge','/','open'),('article_mid','/plus-price','price'),
+            ('article_end_recharge','/','open')]
+        assert all(a['data-campaign']=='chatgpt-plus-billing-address' and
+                   a['data-entry']==a['data-cta'] for a in p.ctas)
     for cta in p.ctas:
         u=urlsplit(cta['href'])
         expected_host='okai66.com'

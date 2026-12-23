@@ -102,7 +102,7 @@ function footer(article) {
 <div class="footer-brand"><a class="brand" href="/">${logoSvg}<span>${esc(site.title)}</span></a><p>面向中国大陆用户的 ChatGPT 订阅参考站：开通、付款排查、套餐选择、取消与退款。资料按 OpenAI 帮助中心核验，更新日期标注在每篇文章里。</p><p class="footer-disclosure">本站为 OKAI66 提供商业导流，与 OpenAI 无隶属关系。购买入口跳转至第三方服务，条件与售后以商家页面为准。</p></div>
 <div><h3>专题</h3><ul>${hubs.map(c => `<li><a href="${catUrl(c)}">${esc(c.title)}</a></li>`).join('')}</ul></div>
 <div><h3>本站</h3><ul>${pages.map(p => `<li><a href="/${p.slug}/">${esc(p.title)}</a></li>`).join('')}<li><a href="/archives/">全部文章</a></li><li><a href="/sitemap/">站点地图</a></li></ul></div>
-<div><h3>购买入口</h3><p class="footer-note">第三方代充，支持微信 / 支付宝。提交 Session 前请先读<a href="/chatgpt-plus-account-safety/">账号安全说明</a>。</p><ul><li><a href="/without-credit-card/">4 种购买路径对比</a></li><li><a href="/chatgpt-plus-recharge-2026-alipay-wechat/">微信 / 支付宝开通方式</a></li><li><a href="https://okai66.com/guide" target="_blank" rel="noopener sponsored">OKAI66 充值说明</a></li></ul></div>
+<div><h3>购买入口</h3><p class="footer-note">第三方代充，支持微信 / 支付宝。提交 Session 前请先读<a href="/chatgpt-plus-account-safety/">账号安全说明</a>。</p><ul><li><a href="/without-credit-card/">4 种购买路径对比</a></li><li><a href="/chatgpt-plus-recharge-2026-alipay-wechat/">微信 / 支付宝开通方式</a></li><li><a data-slot="footer" href="https://okai66.com/guide" target="_blank" rel="noopener sponsored">OKAI66 充值说明</a></li></ul></div>
 <div><h3>同作者教程</h3><ul><li><a href="https://imi0801.github.io/chatgpt-plus-recharge-guide/" target="_blank" rel="noopener">ChatGPT 代充靠谱吗（避坑指南）</a></li><li><a href="https://imi0801.github.io/chatgpt-plus-goplus/" target="_blank" rel="noopener">ChatGPT Plus 开通教程</a></li><li><a href="https://imi0801.github.io/chatgpt-guide/" target="_blank" rel="noopener">ChatGPT 充值教程</a></li></ul></div>
 </div><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(site.author)} · 最近更新 ${site.updated}</span><span>内容仅供参考，价格、地区与入口以官方最新说明为准。</span></div></footer>`;
 }
@@ -111,13 +111,13 @@ function layout({ title, seoTitle, description = site.description, route = '/', 
   const pageTitle = seoTitle || (route === '/' ? `${site.title}：${site.tagline}` : `${title} | ${site.shortName}`);
   const canonicalUrl = absUrl(route);
   const analytics = site.googleAnalyticsId ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(site.googleAnalyticsId)}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(site.googleAnalyticsId)},{page_location:location.origin+location.pathname,page_referrer:document.referrer?document.referrer.split('?')[0].split('#')[0]:''});</script>` : '';
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(site.googleAnalyticsId)},{page_location:${JSON.stringify(canonicalUrl)},page_referrer:document.referrer?new URL(document.referrer).origin:''});</script>` : '';
   const verification = [
     site.googleSiteVerification && `<meta name="google-site-verification" content="${esc(site.googleSiteVerification)}">`,
     site.bingSiteVerification && `<meta name="msvalidate.01" content="${esc(site.bingSiteVerification)}">`,
     site.baiduSiteVerification && `<meta name="baidu-site-verification" content="${esc(site.baiduSiteVerification)}">`,
   ].filter(Boolean).join('\n');
-  const umami = site.umamiWebsiteId ? `<script defer src="https://abc.okai66.com/script.js" data-website-id="${esc(site.umamiWebsiteId)}" data-domains="${esc(site.domain)}"></script>` : '';
+  const umami = site.umamiWebsiteId ? `<script defer src="https://abc.okai66.com/script.js" data-website-id="${esc(site.umamiWebsiteId)}" data-domains="${esc(site.domain)}" data-before-send="cleanGuideEvent" data-exclude-search="true" data-exclude-hash="true"></script>` : '';
   const graph = [orgSchema, siteSchema, ...structuredData];
   return `<!doctype html>
 <html lang="zh-CN"><head>
@@ -137,7 +137,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
 <link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script>
 ${analytics}
 ${umami}
-</head><body class="${toc ? 'has-toc' : 'no-toc'}${bodyClass ? ` ${bodyClass}` : ''}" data-article="${esc(article)}">
+</head><body class="${toc ? 'has-toc' : 'no-toc'}${bodyClass ? ` ${bodyClass}` : ''}" data-article="${esc(article)}" data-repo="03" data-page="${esc(route.split('/').filter(Boolean).join('/') || 'home')}" data-from="${esc(new URL(canonicalUrl).pathname)}">
 <a href="#main" class="skip-link">跳到正文</a>
 ${header(route, type === 'article')}
 <main id="main" class="main">${body}</main>
@@ -250,7 +250,7 @@ function renderPost(post) {
   const faqBlock = post.faq?.length ? `<section class="article-section faq-block" id="faq"><h2>${esc(post.faqHeading || '常见追问')}</h2><dl>${post.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${a}</dd>`).join('')}</dl></section>` : '';
   const changelog = post.changelog?.length ? `<section class="article-section changelog" id="changelog"><h2>更新记录</h2><ul>${post.changelog.map(([d, t]) => `<li><time datetime="${esc(d)}">${esc(d)}</time>${esc(t)}</li>`).join('')}</ul></section>` : '';
   const gp = goplusRef(post);
-  const sources = post.sources?.length ? `<section class="sources"><h2>资料来源与核验</h2><p>资料核验于 ${post.checkedAt}。价格、地区与入口可能变化，请同时查看原始说明。</p><ul>${post.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}<li><a href="${gp.url}" target="_blank" rel="noopener sponsored">${esc(gp.title)}</a>（第三方服务商说明，非官方来源）</li></ul></section>` : '';
+  const sources = post.sources?.length ? `<section class="sources"><h2>资料来源与核验</h2><p>资料核验于 ${post.checkedAt}。价格、地区与入口可能变化，请同时查看原始说明。</p><ul>${post.sources.map(s => `<li><a${s.url.startsWith('https://okai66.com/') ? ' data-slot="sources"' : ''} href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join('')}<li><a data-slot="sources" href="${gp.url}" target="_blank" rel="noopener sponsored">${esc(gp.title)}</a>（第三方服务商说明，非官方来源）</li></ul></section>` : '';
   const authorBox = `<aside class="author-box"><div class="avatar" aria-hidden="true">百</div><div><strong>${esc(site.author)}</strong><p>整理 ChatGPT 订阅相关的官方规则与常见问题，每篇标注核验日期与来源。不代表 OpenAI，不承诺任何第三方服务的结果。<a href="/editorial/">核验与更新原则</a> · <a href="/about/">商业关系披露</a></p></div></aside>`;
   const related = relatedPosts(post);
   const finalCta = post.showCta === false ? '' : `<section class="final-cta"><div><h2>${post.product === 'pro' ? '需要了解 Pro 的第三方交付？' : '没有海外卡、想比较第三方购买条件？'}</h2><p>以下入口前往 OKAI66 第三方服务，支持微信 / 支付宝。购买前确认账号信息要求、实际价格与售后；提交 Session 可能涉及账号访问风险，详见<a href="/chatgpt-plus-account-safety/">账号安全说明</a>。</p></div><div class="actions">${ctaLink('recharge', post.slug, 'article_end_recharge', 'button accent', true)}</div></section>`;
@@ -300,19 +300,46 @@ function utilityPage(route) {
   return layout({ title, route, noindex: true, article: 'navigation', body: `<div class="wrap"><section class="page"><h1>${title}</h1>${body}</section></div>` });
 }
 
-// Stamp every okai66.com link with this site's utm_source so OKAI66 analytics can tell the sites apart.
-// utm_campaign = the page the link sits on; utm_content = the CTA position when the link has one.
+// Positions are layout roles, not offsets derived from scrolling. Keep each original CTA key.
+const ctaPositions = {
+  header_recharge: 'header', hero_recharge: 'home_hero', path_merchant_recharge: 'home_paths',
+  bottom_recharge: 'home_end', article_top_recharge: 'article_top',
+  article_mid: 'article_mid', article_end_recharge: 'article_end',
+};
+const merchantPaths = new Set(['/', '/plus-price', '/faq', '/guide', '/order', '/help']);
+const utmKeys = new Set(['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']);
+
 function tagOutbound(route, html) {
-  if (!site.utmSource) return html;
   const campaign = route.split('/').filter(Boolean).join('-') || 'home';
-  return html.replace(/<a\b[^>]*\bhref="(https:\/\/okai66\.com[^"]*)"[^>]*>/g, (tag, href) => {
+  const used = new Set();
+  return html.replace(/<a\b[^>]*\shref="(https:\/\/okai66\.com(?:\/[^"]*)?)"[^>]*>/g, (tag, href) => {
     const url = new URL(href.replaceAll('&amp;', '&'));
-    url.searchParams.set('utm_source', site.utmSource);
-    url.searchParams.set('utm_medium', 'pages');
-    if (!url.searchParams.has('utm_campaign')) url.searchParams.set('utm_campaign', campaign);
+    const q = url.searchParams;
+    if (url.origin !== 'https://okai66.com' || !merchantPaths.has(url.pathname) || url.hash ||
+        [...q].some(([k, v]) => !utmKeys.has(k) || q.getAll(k).length > 1 || !/^[a-z0-9_-]{1,80}$/i.test(v))) {
+      throw new Error('Unexpected merchant path or parameters: ' + route);
+    }
     const cta = tag.match(/data-cta="([^"]+)"/)?.[1];
-    if (cta) url.searchParams.set('utm_content', cta);
-    return tag.replace(`href="${href}"`, `href="${esc(url.href)}"`);
+    const slot = tag.match(/data-slot="([^"]+)"/)?.[1];
+    const position = cta ? ctaPositions[cta] : slot === 'support' ? 'body' : slot || 'body';
+    if (!position) throw new Error('Unclassified CTA: ' + cta);
+    const intent = url.pathname === '/order' ? 'order' :
+      url.pathname === '/help' || slot === 'support' ? 'help' :
+      !cta ? 'reference' : url.pathname === '/plus-price' ? 'price' : 'open';
+    const stem = position + '_' + intent;
+    let entry = q.get('utm_content') || cta || stem;
+    if (!cta && !q.has('utm_content')) {
+      for (let n = 2; used.has(entry); n++) entry = stem + '_' + n;
+    }
+    if (used.has(entry)) throw new Error('Duplicate merchant entry: ' + route + entry);
+    used.add(entry);
+
+    q.set('utm_source', site.utmSource);
+    q.set('utm_medium', 'pages');
+    if (!q.has('utm_campaign')) q.set('utm_campaign', campaign);
+    q.set('utm_content', entry);
+    const fields = `data-entry="${entry}" data-position="${position}" data-intent="${intent}" data-to="${url.pathname}" data-campaign="${esc(q.get('utm_campaign'))}"`;
+    return tag.replace(/ data-slot="[^"]+"/, '').replace(`href="${href}"`, `${fields} href="${esc(url.href)}"`);
   });
 }
 function portableHtml(route, html) {

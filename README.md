@@ -5,7 +5,7 @@
 - **在线阅读（完整排版与站内检索）**：<https://imi0801.github.io/chatgpt-plus-guide/>
 - **按专题浏览**：[开通教程](https://imi0801.github.io/chatgpt-plus-guide/topics/kaitong/) · [支付问题](https://imi0801.github.io/chatgpt-plus-guide/topics/zhifu/) · [套餐选择](https://imi0801.github.io/chatgpt-plus-guide/topics/taocan/) · [账号安全](https://imi0801.github.io/chatgpt-plus-guide/topics/zhanghao/) · [ChatGPT 订阅](https://imi0801.github.io/chatgpt-plus-guide/topics/dingyue/) · [使用建议](https://imi0801.github.io/chatgpt-plus-guide/topics/jianyi/)
 
-> **说明**：本仓库 README 为文章总目录，网站首页及全部 44 个页面由 `content/` 与 `scripts/build.mjs` 自动构建到 `docs/`。本站与 OpenAI 无隶属关系，站内部分购买入口为第三方服务 [OKAI66](https://okai66.com/) 的商业导流，详情见文末说明。
+> **说明**：本仓库 README 为文章总目录，网站首页及全部 44 个页面由 `content/` 与 `scripts/build.mjs` 自动构建到 `docs/`。本站与 OpenAI 无隶属关系，站内部分购买入口为第三方服务 [OKAI66](https://okai66.com/?utm_source=imi0801-plus-guide&utm_medium=readme&utm_campaign=readme&utm_content=r03_intro_reference) 的商业导流，详情见文末说明。
 
 ---
 
@@ -95,5 +95,5 @@
 ## 内容来源与商业关系说明
 
 - **资料口径**：官方订阅规则、支持地区、账单与取消流程均参照 OpenAI 帮助中心公开页面整理，每篇文章底部标注具体核验日期与原始来源；产品功能、地区限制与价格随时可能调整，请以官方账号内实际显示为准。
-- **商业关系披露**：本站为独立整理的参考指南，与 OpenAI、Apple、Google 无隶属关系。站内购买入口为第三方服务 [OKAI66](https://okai66.com/) 的商业导流，已在「[关于本站](https://imi0801.github.io/chatgpt-plus-guide/about/)」「[资料核验与内容更新说明](https://imi0801.github.io/chatgpt-plus-guide/editorial/)」「[隐私与访问统计说明](https://imi0801.github.io/chatgpt-plus-guide/privacy/)」页面完整披露。使用任何第三方服务前，请先阅读 [账号安全与 Session 边界说明](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-account-safety/)，以商家订单条款为准。
+- **商业关系披露**：本站为独立整理的参考指南，与 OpenAI、Apple、Google 无隶属关系。站内购买入口为第三方服务 [OKAI66](https://okai66.com/?utm_source=imi0801-plus-guide&utm_medium=readme&utm_campaign=readme&utm_content=r03_disclosure_reference) 的商业导流，已在「[关于本站](https://imi0801.github.io/chatgpt-plus-guide/about/)」「[资料核验与内容更新说明](https://imi0801.github.io/chatgpt-plus-guide/editorial/)」「[隐私与访问统计说明](https://imi0801.github.io/chatgpt-plus-guide/privacy/)」页面完整披露。使用任何第三方服务前，请先阅读 [账号安全与 Session 边界说明](https://imi0801.github.io/chatgpt-plus-guide/chatgpt-plus-account-safety/)，以商家订单条款为准。
 - **反馈与构建**：发现过期或错误内容欢迎提交 Issue（请勿附带订单号、密码、Session 或支付卡敏感信息）。本地构建、SEO 检查与部署说明见 [DEVELOPMENT.md](DEVELOPMENT.md)。

@@ -134,7 +134,7 @@ ${canonical ? `<meta property="og:url" content="${canonicalUrl}">` : ''}
 ${verification}
 ${extraHead}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': graph })}
-<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main.js"></script>
+<link rel="stylesheet" href="/assets/style.css"><script defer src="/assets/main-v2.js"></script>
 ${analytics}
 ${umami}
 </head><body class="${toc ? 'has-toc' : 'no-toc'}${bodyClass ? ` ${bodyClass}` : ''}" data-article="${esc(article)}" data-repo="03" data-page="${esc(route.split('/').filter(Boolean).join('/') || 'home')}" data-from="${esc(new URL(canonicalUrl).pathname)}">
@@ -378,7 +378,11 @@ async function main() {
   }
   await rm(outDir, { recursive: true, force: true });
   await mkdir(path.join(outDir, 'assets'), { recursive: true });
-  for (const file of ['style.css', 'main.js', 'favicon.svg', 'og-default.png', 'icon-512.png']) await copyFile(path.join(root, 'src', file), path.join(outDir, 'assets', file));
+  // Cached B pages use data-cta only. Keep their script at the old URL.
+  // These runtimes must never be loaded together by the same document.
+  await copyFile(path.join(root, 'src', 'main-legacy.js'), path.join(outDir, 'assets', 'main.js'));
+  await copyFile(path.join(root, 'src', 'main.js'), path.join(outDir, 'assets', 'main-v2.js'));
+  for (const file of ['style.css', 'favicon.svg', 'og-default.png', 'icon-512.png']) await copyFile(path.join(root, 'src', file), path.join(outDir, 'assets', file));
   await writePage('/', home(), site.updated);
   for (const p of posts) await writePage(postUrl(p), renderPost(p), p.updated, !p.noindex);
   for (const c of categories) if (hasHub(c)) await writePage(catUrl(c), categoryPage(c), posts.filter(p => p.category === c.name).map(p => p.updated).sort().at(-1));

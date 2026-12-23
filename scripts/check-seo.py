@@ -40,6 +40,9 @@ class Page(HTMLParser):
         if tag=='script' and self.capture=='json': self.schemas.append(json.loads(self.buffer)); self.capture=None
 
 pages={}
+# B and A have different click contracts and need separate static cache keys.
+assert (ROOT/'assets/main.js').read_bytes()==(ROOT.parent/'src/main-legacy.js').read_bytes()
+assert (ROOT/'assets/main-v2.js').read_bytes()==(ROOT.parent/'src/main.js').read_bytes()
 for file in ROOT.rglob('*.html'):
     relative=file.relative_to(ROOT).as_posix()
     url=BASE+relative.removesuffix('index.html')
@@ -59,6 +62,8 @@ for file in ROOT.rglob('*.html'):
         assert target in pages or target.startswith(BASE), (relative, target)
         continue
     if p.canon: assert p.canon[0]==url, (url,p.canon)
+    site_scripts=[urlsplit(urljoin(url,asset)).path for asset in p.assets if urlsplit(urljoin(url,asset)).path.startswith(PREFIX+'assets/') and urlsplit(asset).path.endswith('.js')]
+    assert site_scripts==[PREFIX+'assets/main-v2.js'],(relative,'unexpected local scripts',site_scripts)
     if relative=='404.html': assert 'noindex' in p.robots
     entries=set()
     for a in p.merchants:

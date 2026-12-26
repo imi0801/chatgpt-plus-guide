@@ -86,8 +86,10 @@
 
 ## 相关资源与互补指南
 
-如果本站文章之外，你还需要查看实测截图步骤、苹果礼品卡专项排查或 Codex 编程额度说明，可对照阅读以下互补指南：
+第一次订阅和已经扣款，要查的内容不同：
 
+- **准备开通或升级**：[ChatGPT 订阅指南](https://imi0801.github.io/chatgpt-subscription-guide-zh/)按当前套餐和付款渠道列出开通步骤、升级时的应付金额与续费日核对方法。
+- **刚开通会员**：[ChatGPT 会员首月手册](https://dsom-w.github.io/chatgpt-membership-handbook/)提供可复制的订阅备忘卡、两笔扣款对照表和续费提醒。
 - **代充避坑、价格与 Codex 专项**：[ChatGPT 代充靠谱吗？避坑指南](https://github.com/imi0801/chatgpt-plus-recharge-guide)（在线页：[价格表](https://imi0801.github.io/chatgpt-plus-recharge-guide/price/) · [代充会封号吗](https://imi0801.github.io/chatgpt-plus-recharge-guide/account-ban/) · [Codex 充值](https://imi0801.github.io/chatgpt-plus-recharge-guide/codex/) · [安卓用户开通](https://imi0801.github.io/chatgpt-plus-recharge-guide/android/)）
 - **4 步实操、礼品卡失败与 Pro 三档对比**：[ChatGPT Plus / Pro 充值教程与档位说明](https://github.com/dsom-w/chatgpt-plus-pro-recharge)（在线页：[苹果礼品卡失败排查](https://dsom-w.github.io/chatgpt-plus-pro-recharge/gift-card-failed/) · [充值没到账排查](https://dsom-w.github.io/chatgpt-plus-pro-recharge/not-active/) · [Pro 100 / 200 / 500 区别](https://dsom-w.github.io/chatgpt-plus-pro-recharge/pro-100-200-500/)）
 - **同作者其他仓库**：

@@ -212,7 +212,7 @@ function home() {
 </div></section>
 
 <section class="section" id="featured"><div class="wrap">
-  ${sectionHead('GUIDES', '核心教程', '怎么开通、怎么付、怎么选套餐，先看这几篇少踩坑。', 'left', `<a class="more" href="/archives/">查看全部文章 ${icon.arrow}</a>`)}
+  ${sectionHead('GUIDES', '核心教程', '开通或升级前，先看<a href="https://imi0801.github.io/chatgpt-subscription-guide-zh/">订阅指南</a>。已付款？用<a href="https://dsom-w.github.io/chatgpt-membership-handbook/">会员首月手册</a>核对收据和续费日。', 'left', `<a class="more" href="/archives/">查看全部文章 ${icon.arrow}</a>`)}
   <div class="card-grid">${featured.map(slug => postCard(bySlug(slug))).join('')}</div>
   <div class="latest"><h3>最近更新</h3><div class="card-grid">${latest.map(p => postCard(p)).join('')}</div></div>
 </div></section>

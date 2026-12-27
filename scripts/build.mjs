@@ -391,6 +391,7 @@ async function main() {
   for (const route of utilityRoutes) await writePage(route, utilityPage(route), site.updated, false);
   const notFound = layout({ title: '页面不存在', description: '此页面不存在，请回到指南首页。', route: '/404.html', canonical: false, noindex: true, article: '404', body: '<div class="wrap"><section class="page not-found"><h1>页面不存在</h1><p>请检查网址，或从首页按问题找答案。</p><a class="button primary" href="/">返回首页</a></section></div>' });
   await writeFile(path.join(outDir, '404.html'), tagOutbound('/404', notFound).replaceAll('href="/', `href="${site.baseUrl}/`).replaceAll('src="/', `src="${site.baseUrl}/`));
+  await writeFile(path.join(outDir, 'sitemap.txt'), publishedRoutes.map(({ route }) => absUrl(route)).join('\n') + '\n');
   await writeFile(path.join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publishedRoutes.map(({ route, updated }) => `  <url><loc>${absUrl(route)}</loc><lastmod>${updated}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(path.join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${absUrl('/sitemap.xml')}\n`);
   // IndexNow key file must be served at the site root so the endpoint can verify ownership.

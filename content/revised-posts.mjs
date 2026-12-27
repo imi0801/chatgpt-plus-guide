@@ -253,18 +253,23 @@ export const revisedPosts = {
     ],
     changelog: [["2026-09-15", "新增文章，覆盖“付款未获批准 / 交易未获核准”的 6 种原因与自查流程。"]],
   }),
-  "chatgpt-refund": post("ChatGPT 订阅可以退款吗？退款申请入口、条件与被拒怎么办", "ChatGPT 订阅可以退款吗？可以按实际收款方提交申请，但不保证通过：网页订阅找官方支持，苹果内购找苹果审核，安卓找应用商店，代充按商家条款处理。本页说明准备材料、易获批情形与被拒后的止损做法。", [
-    section("申请退款前先看收据确认谁收的钱", `${lead("ChatGPT 订阅可以退款吗？可以申请，但没有统一入口，必须找收据上的实际收款方：网页订的找 OpenAI 支持，iPhone 找 Apple，安卓找 Google Play，第三方代充找原商家。")}<p>翻出那笔交易的收据，收款方名称就是答案；找不到收据可按<a href="/chatgpt-invoice-receipt/">ChatGPT 发票怎么开</a>中的路径下载。找错对象是退款失败最常见的原因。</p>`),
-    section("四种购买渠道的 ChatGPT 退款申请入口", `${table(["购买渠道", "找谁", "入口", "一般说明"], [["ChatGPT 网页", "OpenAI 支持", "帮助中心内的支持对话", "按官方政策个案处理"], ["Apple / iPhone", "Apple", "reportaproblem.apple.com", "由 Apple 审核，与 OpenAI 无关"], ["Google Play", "Google", "Play 订单历史中的申请退款", "有时效限制，逾期需联系开发者"], ["第三方代充", "商家", "原订单页面或客服", "按商家自订条款，不适用官方政策"]])}<p>注意：取消订阅不等于退款。取消只是停止下一次扣费，规则对比见<a href="https://dsom-w.github.io/chatgpt-plus-pro-recharge/cancel-refund/" target="_blank" rel="noopener">ChatGPT 订阅后怎么取消</a>，已经扣的钱要单独申请。</p>`),
+  "chatgpt-refund": post("ChatGPT 订阅可以退款吗？退款申请入口、条件与被拒怎么办", "ChatGPT 订阅可以退款吗？可以按实际收款方提交申请，但不保证通过：网页和 Google Play 订阅通过 OpenAI 帮助中心申请，苹果内购找 Apple，代充找原商家。附分渠道入口和脱敏申请示例。", [
+    section("申请退款前先看收据确认谁收的钱", `${lead("ChatGPT 订阅可以退款吗？可以申请，但没有统一入口，必须找收据上的实际收款方：网页版和 Google Play 购买的 ChatGPT 订阅按 OpenAI 的说明申请，App Store 内购找 Apple，第三方订单找原商家。")}<p>翻出那笔交易的收据，收款方名称就是答案；找不到收据可按<a href="/chatgpt-invoice-receipt/">ChatGPT 发票怎么开</a>中的路径下载。用安卓手机不代表一定从 Google Play 付款，换了设备也不会改变原收款方。</p>`),
+    section("四种购买渠道的 ChatGPT 退款申请入口", `<p>按收据选择一项展开。这里不收集订单信息，也不会代交申请。</p>
+      <details class="refund-route"><summary><strong>ChatGPT 网页订阅</strong> · OpenAI 收据</summary><p>用被扣款的账号登录 ChatGPT，再到<a href="https://help.openai.com/">帮助中心</a>打开支持对话，说明希望核查哪次扣款并申请退款。若查不到订阅，先检查帮助中心登录的账号是否一致。</p></details>
+      <details class="refund-route"><summary><strong>App Store 内购</strong> · Apple 收据</summary><p>用收据对应的 Apple 账户登录<a href="https://reportaproblem.apple.com/">报告问题</a>，选「请求退款」、原因和对应项目。若款项尚待处理，等收据生成后再查。参见<a href="https://support.apple.com/zh-cn/118223">Apple 退款步骤</a>。</p></details>
+      <details class="refund-route"><summary><strong>Google Play 订阅</strong> · Google 订单</summary><p>备好 Play 订单号，登录购买时绑定的 ChatGPT 账号，在 <a href="https://help.openai.com/">OpenAI 帮助中心</a>通过对话提出退款请求。想停止下一期扣款，则去 <a href="https://play.google.com/store/account/subscriptions">Google Play 订阅管理</a>取消。两件事入口不同。</p></details>
+      <details class="refund-route"><summary><strong>第三方商家订单</strong> · 平台订单或付款凭证</summary><p>从原订单进入售后。核对商家名称、承诺的服务期限、交付结果和退款去向。只向受理该笔交易的客服提供必要凭证，不交出密码、验证码或登录会话。</p></details>
+      <p>核对依据：<a href="https://help.openai.com/en/articles/7232895-how-do-i-request-a-refund-for-my-chatgpt-subscription">OpenAI 订阅退款说明</a>。出现两笔同额交易，先<a href="https://dsom-w.github.io/chatgpt-membership-handbook/handbook/two-charges.html">核对是否都已入账、是否覆盖同一账期</a>。</p><p>注意：取消订阅不等于退款。取消只是停止下一次扣费，规则对比见<a href="https://dsom-w.github.io/chatgpt-plus-pro-recharge/cancel-refund/" target="_blank" rel="noopener">ChatGPT 订阅后怎么取消</a>，已经扣的钱要单独申请。</p>`),
     section("提交退款申请前准备这四项材料", `<ul><li>收据或订单编号、扣款时间与金额。</li><li>购买时使用的账号（注意 Apple 隐藏邮箱的情况；若账号已被停用见<a href="/chatgpt-account-banned-subscription/">ChatGPT 账号被封了怎么办</a>）。</li><li>申请理由，写清楚事实：重复扣费、订阅未生效、误购、取消后仍扣费等。</li><li>相关截图，先遮住完整卡号和个人信息。</li></ul><p>理由写事实比写情绪有用。“我 9 月 3 日被扣了两次，订单号分别是 A 和 B”比“扣错了请退款”更容易被处理。</p>`),
-    section("哪些扣费情形更容易获批退款", `<p>下面几类属于事实清楚、举证容易的情形：同一账期内重复扣费；已取消却仍被扣；付款成功但订阅始终未生效且有记录。相对地，“买了没怎么用”“觉得不值”这类主观理由，能否退款完全取决于对方政策，不要预设一定能退。</p><p>本站不承诺任何退款成功率，也不提供“话术模板保证退款”。各渠道政策会调整，以申请时的实际页面说明为准。</p>`),
+    section("哪些扣费情形需要补充证据", `<p>下面几类属于事实清楚、举证容易的情形：同一账期内重复扣费；已取消却仍被扣；付款成功但订阅始终未生效且有记录。相对地，“买了没怎么用”“觉得不值”这类主观理由，能否退款完全取决于对方政策，不要预设一定能退。</p><p>本站不承诺任何退款成功率，也不提供“话术模板保证退款”。各渠道政策会调整，以申请时的实际页面说明为准。</p>`),
     section("退款申请被拒怎么办：四步止损", `<ol><li>先看拒绝理由：是超出时效、不符合政策，还是材料不足。</li><li>材料不足的，补齐订单号、时间线和截图后再提交一次。</li><li>确属政策不覆盖的，把重点转向止损：立刻取消续费，避免下一期继续扣款。</li><li>第三方订单争议无法解决时，通过你付款所用平台的交易纠纷渠道处理。</li></ol>`),
     section("避免下次再需要申请退款的三个习惯", `<p>三个习惯能省掉大部分退款申请：订阅前确认自己订的是哪个账号；只在一条渠道订阅，不要网页和 App 各订一次；不打算续用时，在账期结束前 24 小时以上取消。取消入口见<a href="/chatgpt-plus-cancel-manage/">订阅管理</a>。</p>`),
-    section("网页、应用商店与第三方退款时效差别", `<p>商店渠道通常有明确的申请时限，超过之后系统可能不再受理，需要另找开发者或商户处理。官方渠道按个案审核，没有公开的统一时限，但越早提交、证据越完整越容易说清楚。第三方订单完全按商家自订条款，有的只在交付后很短时间内受理。</p><p>结论很简单：发现问题当天就提交，不要攒到月底一起处理。</p>`),
-    section("重复扣费、取消后仍扣与未生效怎么写说明", `<ol><li><strong>重复扣费</strong>：列出两笔交易的时间、金额、订单号，说明是同一账期内的重复。</li><li><strong>取消后仍被扣</strong>：附上取消确认页截图和取消时间，再附本次扣费记录。</li><li><strong>付款成功但订阅未生效</strong>：附收据、账号邮箱，以及设置页显示仍为 Free 的截图。</li></ol><p>三类都有一个共同点：用时间线和单据说话。不要写“请尽快处理”，要写“9 月 3 日 14:20 与 14:22 两笔扣款，订单号分别为 X 和 Y”。</p>`),
+    section("网页、应用商店与第三方退款时效差别", `<p>商店渠道通常有明确的申请时限，超过之后系统可能不再受理，需要另找开发者或商户处理。官方渠道按个案审核，不同套餐、地区和问题的申请条件可能不同，应尽快查看当前退款说明。第三方订单完全按商家自订条款，有的只在交付后很短时间内受理。</p><p>结论很简单：发现问题当天就提交，不要攒到月底一起处理。</p>`),
+    section("重复扣费、取消后仍扣与未生效怎么写说明", `<p><strong>可复制的申请示例（方括号内按事实填写）</strong></p><blockquote>我于 [日期及时区] 通过 [购买渠道] 支付了 [金额和币种]，对应 [套餐及账期]。目前 [两笔均已入账 / 已取消后收到扣款 / 权益未生效]。我已核对 [收据或取消确认]，希望核查这笔交易是否符合退款条件，如符合，请告知处理方式和进度。</blockquote><p>只保留符合事实的选项。完整订单号仅按需在官方私密工单里提交。截图遮住其他交易、支付卡号及个人联系方式。</p><ol><li><strong>重复扣费</strong>：列出两笔交易的时间、金额、订单号，说明是同一账期内的重复。</li><li><strong>取消后仍被扣</strong>：附上取消确认页截图和取消时间，再附本次扣费记录。</li><li><strong>付款成功但订阅未生效</strong>：附收据、账号邮箱，以及设置页显示仍为 Free 的截图。</li></ol><p>三类都有一个共同点：用时间线和单据说话。不要写“请尽快处理”，要写“9 月 3 日 14:20 与 14:22 两笔扣款，订单号分别为 X 和 Y”。</p>`),
     next([["chatgpt-plus-cancel-manage", "按渠道取消订阅"], ["chatgpt-auto-renew-off", "关闭自动续费"], ["chatgpt-payment-declined", "扣款异常排查"]]),
   ], source("cancel", "billing"), {
-    showCta: false,
+    showCta: false, checkedAt: "2026-12-27", updated: "2026-12-27",
     faq: [
       ["ChatGPT Plus 订阅付完款还能退吗？", "可以按收款渠道提交申请，但是否批准由实际收款方依据各自退款政策个案审核，没有包退通道；重复扣费、扣款后始终未生效等客观问题更容易举证。"],
       ["在设置里取消订阅后会自动退钱吗？", "不会自动退钱。取消订阅只停止下一计费周期的自动扣款，当前账期继续可用；如果希望退回本期已扣除的费用，必须另行向收款方提交退款申请。"],
@@ -272,7 +277,7 @@ export const revisedPosts = {
       ["找第三方商家代充的会员能退款吗？", "第三方订单不适用 OpenAI 官方退款政策，完全按下单前与商家约定的售后条款执行；正规平台通常对未充值成功的订单提供原路退款，买前务必确认清楚。"],
       ["ChatGPT 退款申请通过后多久退回卡里？", "处理与到账时间因收款渠道和发卡银行而异：平台审核通过后，资金退回原银行卡还需经过卡组织与发卡行入账流程，具体周期以受理方通知为准。"],
     ],
-    changelog: [["2026-09-15", "新增文章，覆盖四类渠道的退款入口、材料准备与被拒后的处理。"]],
+    changelog: [["2026-09-15", "新增文章，覆盖四类渠道的退款入口、材料准备与被拒后的处理。"], ["2026-12-27", "按收据提供申请入口，区分 Google Play 退款与取消续费，补充脱敏示例。"]],
   }),
   "chatgpt-cancel-error": post("ChatGPT 取消订阅时出错怎么办？网页、苹果、安卓分别处理", "ChatGPT 取消订阅时出错、按钮点不动或找不到入口，先回订阅列表看是否已显示到期日，再核对是否找错了购买渠道。本页分网页、苹果与安卓给出环境排查步骤、三种找不到订阅的原因与申请退款的取证清单。", [
     section("点了取消没反应先看是不是已经生效", `${lead("遇到 ChatGPT 取消订阅时出错，先别反复点击，回订阅列表看状态：显示到期日期说明已取消成功；网页端找不到取消按钮，多半当初是在手机应用内订阅的，需回对应商店操作。")}<p>网页与手机商店的账单互不相通，渠道归属细节见<a href="/chatgpt-plus-mobile-app-vs-web/">ChatGPT Plus 手机 App 订阅和网页订阅的区别</a>。</p>`),

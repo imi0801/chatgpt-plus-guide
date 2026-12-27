@@ -6,6 +6,8 @@ import { posts as expandedC, meta as metaC } from './expanded/group-c.mjs';
 import { posts as expandedD, meta as metaD } from './expanded/group-d.mjs';
 import { posts as subscriptionQuestions, meta as newGuides } from './expanded/subscription-questions.mjs';
 
+import { posts as billingPosts, meta as billingMeta } from './expanded/recharge-billing.mjs';
+
 export const site = {
   title: "ChatGPT 订阅百科",
   tagline: "ChatGPT Plus 怎么开通、怎么付款、付款失败与退款取消（2026）",
@@ -38,7 +40,7 @@ export const site = {
     { label: "常见问题", href: "/faq/" },
   ],
   shortName: "ChatGPT 订阅百科",
-  updated: "2026-12-24",
+  updated: "2026-12-27",
   products: {
     site: { url: "https://okai66.com/", label: "OKAI66 自助充值" },
     recharge: { url: "https://okai66.com/", label: "支付宝 / 微信自助充值" },
@@ -115,8 +117,8 @@ export const redirects = new Map([
   ["chatgpt-team-plan", { target: "/plus-vs-pro/", title: "ChatGPT Team 怎么开通" }],
 ]);
 
-const expanded = { ...expandedA, ...expandedB, ...expandedC, ...expandedD, ...subscriptionQuestions };
-const allMeta = [...supportingPosts, ...metaC, ...metaD, ...newGuides];
+const expanded = { ...expandedA, ...expandedB, ...expandedC, ...expandedD, ...subscriptionQuestions, ...billingPosts };
+const allMeta = [...supportingPosts, ...metaC, ...metaD, ...newGuides, ...billingMeta];
 
 export const posts = allMeta
   .filter(post => !redirects.has(post.slug))

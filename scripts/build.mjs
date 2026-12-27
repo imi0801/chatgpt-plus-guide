@@ -245,7 +245,9 @@ function renderPost(post) {
 
   const tocItems = [...post.sections.map((s, i) => [`#section-${i + 1}`, s.h2]), ...(post.faq?.length ? [['#faq', post.faqHeading || '常见追问']] : []), ...(post.changelog?.length ? [['#changelog', '更新记录']] : [])];
   const tocLinks = tocItems.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('');
-  const topPromo = `<aside class="top-promo" aria-label="推荐服务"><div class="top-promo-text"><strong class="top-promo-title">没有海外卡、不想折腾？</strong><span>OKAI66 提供 ChatGPT Plus / Pro 自助代充，微信、支付宝付款，不要密码。购买前先看<a href="/chatgpt-plus-account-safety/">账号安全说明</a>。</span></div>${ctaLink('recharge', post.slug, 'article_top_recharge', 'button accent large', true)}</aside>`;
+  const topPromo = post.promoNote
+    ? `<aside class="top-promo" aria-label="第三方商业入口"><div class="top-promo-text"><strong class="top-promo-title">另需个人会员报价？</strong><span>${esc(post.promoNote)}</span></div>${ctaLink('plus', post.slug, 'article_top_price', 'button accent large', true)}</aside>`
+    : `<aside class="top-promo" aria-label="推荐服务"><div class="top-promo-text"><strong class="top-promo-title">没有海外卡、不想折腾？</strong><span>OKAI66 提供 ChatGPT Plus / Pro 自助代充，微信、支付宝付款，不要密码。购买前先看<a href="/chatgpt-plus-account-safety/">账号安全说明</a>。</span></div>${ctaLink('recharge', post.slug, 'article_top_recharge', 'button accent large', true)}</aside>`;
   const keyPoints = post.summary?.length ? `<aside class="key-points" aria-label="关键结论"><h2>${icon.check}关键结论</h2><ol>${post.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ol></aside>` : '';
   const faqBlock = post.faq?.length ? `<section class="article-section faq-block" id="faq"><h2>${esc(post.faqHeading || '常见追问')}</h2><dl>${post.faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${a}</dd>`).join('')}</dl></section>` : '';
   const changelog = post.changelog?.length ? `<section class="article-section changelog" id="changelog"><h2>更新记录</h2><ul>${post.changelog.map(([d, t]) => `<li><time datetime="${esc(d)}">${esc(d)}</time>${esc(t)}</li>`).join('')}</ul></section>` : '';
@@ -303,7 +305,7 @@ function utilityPage(route) {
 // Positions are layout roles, not offsets derived from scrolling. Keep each original CTA key.
 const ctaPositions = {
   header_recharge: 'header', hero_recharge: 'home_hero', path_merchant_recharge: 'home_paths',
-  bottom_recharge: 'home_end', article_top_recharge: 'article_top',
+  bottom_recharge: 'home_end', article_top_recharge: 'article_top', article_top_price: 'article_top',
   article_mid: 'article_mid', article_end_recharge: 'article_end',
 };
 const merchantPaths = new Set(['/', '/plus-price', '/faq', '/guide', '/order', '/help']);

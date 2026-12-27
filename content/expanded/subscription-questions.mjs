@@ -66,6 +66,7 @@ export const posts = {
         `<ol><li><strong>先看提示来自哪里。</strong> 同样在终端里工作，可以是 ChatGPT 登录，也可以是 API Key。先看认证方式，不要仅凭工具名字判断。</li><li><strong>再读提示。</strong> 消息过长时缩短输入；提示使用上限时看重置时间；API 报错时按错误类型核对计费、项目、模型和速率限制，别一看到 quota 就充值。</li><li><strong>核对账号。</strong> 检查当前登录的邮箱和工作空间，确认用的是原来购买会员的账号。团队成员还需确认所在的工作空间。</li><li><strong>最后查收据。</strong> 订阅看原扣款渠道，程序调用看 API 组织。往 API 平台充值不会开通 Plus；购买 Plus 也不能替一个 API 项目结账。</li></ol>${callout("warn", "<p>有人让你复制浏览器里的 Token 来增加字数？登录凭据和文字计量单位没有关系。不要发送密码、验证码、会话内容或 API 密钥。若已泄露，及时退出相关会话或撤销暴露的密钥。</p>")}`
       ),
       next([
+        ["openai-api-recharge", "API 充值、余额查询和 429 排查"],
         ["chatgpt-plus-usage-limits", "ChatGPT Plus 日常额度与刷新机制"],
         ["plus-vs-pro", "Plus 和 Pro 怎么选"],
         ["chatgpt-pro", "ChatGPT Pro 订阅前检查"],
